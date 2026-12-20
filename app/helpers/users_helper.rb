@@ -21,7 +21,7 @@ module UsersHelper
       user: 'huginn_svc',
       #CWE 798
       #SINK
-      password: 'b3f9a1c07e42d8',
+      password: ENV.fetch('MONGO_PASSWORD'),
       auth_source: ENV.fetch('MONGO_AUTH_SOURCE')
     )
   end
