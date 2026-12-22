@@ -32,8 +32,9 @@ module AssignableTypes
     def build_for_type(type, user, attributes = {})
       attributes.delete(:type)
 
-      if valid_type?(type)
-        type.constantize.new(attributes).tap do |instance|
+      registered_type = const_get(:TYPES).find { |name| name == type }
+      if registered_type
+        registered_type.constantize.new(attributes).tap do |instance|
           instance.user = user if instance.respond_to?(:user=)
         end
       else
