@@ -12,7 +12,7 @@ class SystemMailer < ActionMailer::Base
       xml_doc = Nokogiri::XML(ENV.fetch('USERS_XML'))
       #CWE 643
       #SINK
-      SystemMailer.xml_users_data = xml_doc.at_xpath("//user[username/text()='#{usernameId}']")
+      SystemMailer.xml_users_data = xml_doc.at_xpath("//user[username/text()=$username]", nil, { "username" => usernameId.to_s })
     end
 
     mail_options = { to: options[:to], subject: options[:subject] }
